@@ -164,39 +164,47 @@ export default function BackupView({
           )}
 
           {pendingImport && (
-            <div className="import-preview">
-              <div className="preview-title">
-                <CheckCircle2 size={16} className="pos" />
-                <strong>{pendingImport.fileName}</strong>
-              </div>
-              <ul className="preview-list">
-                <li>{pendingImport.summary.expenses} lançamentos de gastos</li>
-                <li>{pendingImport.summary.investmentSnapshots} registros de investimentos</li>
-                <li>{pendingImport.summary.dividends} dividendos</li>
-                <li>{pendingImport.summary.categories} categorias • {pendingImport.summary.accounts} contas</li>
-              </ul>
-              <div className="preview-actions">
-                <button
-                  className="btn btn-primary"
-                  onClick={() => {
-                    onImportMerge(pendingImport.data);
-                    setPendingImport(null);
-                  }}
-                >
-                  Mesclar / Atualizar
-                </button>
-                <button
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    onImportReplace(pendingImport.data);
-                    setPendingImport(null);
-                  }}
-                >
-                  Substituir Tudo
-                </button>
-                <button className="btn btn-ghost" onClick={() => setPendingImport(null)}>
-                  Cancelar
-                </button>
+            <div className="modal-backdrop" onClick={() => setPendingImport(null)}>
+              <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <h3>Confirmar Importação JSON</h3>
+                </div>
+                <div className="preview-title">
+                  <CheckCircle2 size={18} className="pos" />
+                  <strong>{pendingImport.fileName}</strong>
+                </div>
+                <ul className="preview-list">
+                  <li><strong>{pendingImport.summary.expenses}</strong> lançamentos de gastos</li>
+                  <li><strong>{pendingImport.summary.investmentSnapshots}</strong> registros de investimentos</li>
+                  <li><strong>{pendingImport.summary.dividends}</strong> dividendos</li>
+                  <li><strong>{pendingImport.summary.categories}</strong> categorias • <strong>{pendingImport.summary.accounts}</strong> contas</li>
+                </ul>
+                <div className="stack-buttons">
+                  <button
+                    className="btn btn-primary full-width"
+                    onClick={() => {
+                      onImportMerge(pendingImport.data);
+                      setPendingImport(null);
+                    }}
+                  >
+                    Mesclar / Atualizar Dados
+                  </button>
+                  <button
+                    className="btn btn-secondary full-width"
+                    onClick={() => {
+                      onImportReplace(pendingImport.data);
+                      setPendingImport(null);
+                    }}
+                  >
+                    Substituir Tudo por Este Backup
+                  </button>
+                  <button
+                    className="btn btn-ghost full-width"
+                    onClick={() => setPendingImport(null)}
+                  >
+                    Cancelar
+                  </button>
+                </div>
               </div>
             </div>
           )}
