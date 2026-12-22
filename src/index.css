@@ -1051,6 +1051,8 @@ select {
 }
 
 .dropzone {
+  position: relative;
+  display: block;
   border: 2px dashed var(--border-strong);
   border-radius: 14px;
   padding: 26px 16px;
@@ -1058,6 +1060,33 @@ select {
   cursor: pointer;
   color: var(--text-muted);
   transition: border-color 0.15s, background 0.15s;
+}
+
+.file-input-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.paste-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.paste-box textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  resize: vertical;
 }
 
 .dropzone:hover,

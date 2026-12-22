@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Download,
   Upload,
@@ -23,25 +23,35 @@ export default function BackupView({
   installPrompt,
   onInstallApp,
 }) {
-  const fileInputRef = useRef(null);
   const [dragOver, setDragOver] = useState(false);
   const [pendingImport, setPendingImport] = useState(null);
   const [importError, setImportError] = useState('');
+  const [showPaste, setShowPaste] = useState(false);
+  const [pasteText, setPasteText] = useState('');
 
-  const handleFile = (file) => {
+  const handleText = (text, fileName = 'JSON colado') => {
+    setImportError('');
+    const result = parseAndValidateBackup(String(text || ''));
+    if (!result.valid) {
+      setImportError(result.error);
+      setPendingImport(null);
+    } else {
+      setPendingImport({ fileName, ...result });
+    }
+  };
+
+  const handleFile = async (file) => {
     if (!file) return;
     setImportError('');
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const result = parseAndValidateBackup(String(ev.target?.result || ''));
-      if (!result.valid) {
-        setImportError(result.error);
-        setPendingImport(null);
-      } else {
-        setPendingImport({ fileName: file.name, ...result });
-      }
-    };
-    reader.readAsText(file, 'utf-8');
+    try {
+      const text = await file.text();
+      handleText(text, file.name);
+    } catch {
+      const reader = new FileReader();
+      reader.onload = (ev) => handleText(ev.target?.result, file.name);
+      reader.onerror = () => setImportError('Não foi possível ler o arquivo selecionado.');
+      reader.readAsText(file, 'utf-8');
+    }
   };
 
   return (
@@ -94,7 +104,7 @@ export default function BackupView({
             </div>
           </div>
 
-          <div
+          <label
             className={`dropzone ${dragOver ? 'drag-over' : ''}`}
             onDragOver={(e) => {
               e.preventDefault();
@@ -106,21 +116,46 @@ export default function BackupView({
               setDragOver(false);
               handleFile(e.dataTransfer.files?.[0]);
             }}
-            onClick={() => fileInputRef.current?.click()}
           >
             <FileJson size={28} />
-            <p><strong>Clique para escolher</strong> ou arraste seu arquivo <code>.json</code> aqui</p>
+            <p><strong>Toque para escolher</strong> ou arraste seu arquivo <code>.json</code> aqui</p>
             <input
-              ref={fileInputRef}
               type="file"
-              accept=".json,application/json"
-              hidden
+              accept=".json,application/json,text/plain,*/*"
+              className="file-input-overlay"
               onChange={(e) => {
                 handleFile(e.target.files?.[0]);
                 e.target.value = '';
               }}
             />
-          </div>
+          </label>
+
+          <button
+            type="button"
+            className="btn-link"
+            style={{ marginTop: 10 }}
+            onClick={() => setShowPaste((s) => !s)}
+          >
+            {showPaste ? 'Ocultar campo de texto' : 'Ou colar o conteúdo JSON manualmente'}
+          </button>
+
+          {showPaste && (
+            <div className="paste-box">
+              <textarea
+                rows={4}
+                placeholder="Cole aqui o conteúdo do arquivo .json..."
+                value={pasteText}
+                onChange={(e) => setPasteText(e.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => handleText(pasteText, 'JSON colado')}
+              >
+                Validar JSON
+              </button>
+            </div>
+          )}
 
           {importError && (
             <div className="alert error">
@@ -153,10 +188,8 @@ export default function BackupView({
                 <button
                   className="btn btn-secondary"
                   onClick={() => {
-                    if (window.confirm('Substituir todos os dados atuais pelo conteúdo deste JSON?')) {
-                      onImportReplace(pendingImport.data);
-                      setPendingImport(null);
-                    }
+                    onImportReplace(pendingImport.data);
+                    setPendingImport(null);
                   }}
                 >
                   Substituir Tudo
