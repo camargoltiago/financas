@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "exportedAt": null,
+  "source": "default-empty-seed",
+  "categories": [
+    { "id": "cartao", "name": "Cartão de Crédito", "color": "#8b5cf6", "icon": "CreditCard" },
+    { "id": "moradia", "name": "Moradia", "color": "#3b82f6", "icon": "Home" },
+    { "id": "utilidades", "name": "Contas & Utilidades", "color": "#f59e0b", "icon": "Zap" },
+    { "id": "alimentacao", "name": "Alimentação", "color": "#ef4444", "icon": "Utensils" },
+    { "id": "mercado", "name": "Mercado", "color": "#10b981", "icon": "ShoppingCart" },
+    { "id": "transporte", "name": "Transporte", "color": "#06b6d4", "icon": "Car" },
+    { "id": "saude", "name": "Saúde", "color": "#ec4899", "icon": "Heart" },
+    { "id": "lazer", "name": "Lazer", "color": "#f97316", "icon": "Gamepad2" },
+    { "id": "assinaturas", "name": "Assinaturas", "color": "#6366f1", "icon": "Repeat" },
+    { "id": "educacao", "name": "Educação", "color": "#14b8a6", "icon": "BookOpen" },
+    { "id": "outros", "name": "Outros", "color": "#64748b", "icon": "Tag" }
+  ],
+  "accounts": [
+    { "id": "pix", "name": "Conta / Pix", "kind": "bank", "closingDay": null, "dueDay": null, "color": "#10b981" }
+  ],
+  "brokers": [],
+  "expenses": [],
+  "investmentSnapshots": [],
+  "dividends": []
+}
