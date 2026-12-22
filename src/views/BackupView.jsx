@@ -40,7 +40,8 @@ export default function BackupView({
     }
   };
 
-  const handleFile = async (file) => {
+  const handleFile = async (inputEl) => {
+    const file = inputEl?.files?.[0];
     if (!file) return;
     setImportError('');
     try {
@@ -51,6 +52,8 @@ export default function BackupView({
       reader.onload = (ev) => handleText(ev.target?.result, file.name);
       reader.onerror = () => setImportError('Não foi possível ler o arquivo selecionado.');
       reader.readAsText(file, 'utf-8');
+    } finally {
+      inputEl.value = '';
     }
   };
 
@@ -114,7 +117,10 @@ export default function BackupView({
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
-              handleFile(e.dataTransfer.files?.[0]);
+              const file = e.dataTransfer.files?.[0];
+              if (file) {
+                file.text().then((t) => handleText(t, file.name)).catch(() => setImportError('Erro ao ler arquivo.'));
+              }
             }}
           >
             <FileJson size={28} />
@@ -123,10 +129,7 @@ export default function BackupView({
               type="file"
               accept=".json,application/json,text/plain,*/*"
               className="file-input-overlay"
-              onChange={(e) => {
-                handleFile(e.target.files?.[0]);
-                e.target.value = '';
-              }}
+              onChange={(e) => handleFile(e.target)}
             />
           </label>
 
@@ -215,7 +218,7 @@ export default function BackupView({
           <div className="card-header">
             <div>
               <h3><Smartphone size={18} /> Instalar PWA & Manutenção</h3>
-              <p className="card-sub">Use como aplicativo offline no computador ou celular</p>
+              <p className="card-sub">Use como aplicativo offline no computador ou celular • Versão v4</p>
             </div>
           </div>
 

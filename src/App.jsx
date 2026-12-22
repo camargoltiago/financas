@@ -208,13 +208,15 @@ export default function App() {
   const handleImportMerge = (data) => {
     const next = mergeDatabase(db, data);
     setDb(next);
-    showToast('Dados mesclados e atualizados!');
+    setTab('dashboard');
+    showToast(`Importado! ${next.expenses.length} gastos e ${next.investmentSnapshots.length} investimentos.`);
   };
 
   const handleImportReplace = (data) => {
     const next = replaceDatabase(db, data);
     setDb(next);
-    showToast('Backup restaurado com sucesso!');
+    setTab('dashboard');
+    showToast(`Backup restaurado! ${next.expenses.length} gastos e ${next.investmentSnapshots.length} investimentos.`);
   };
 
   const handleResetSeed = () => {
