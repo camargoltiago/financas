@@ -184,6 +184,26 @@ select {
   padding-top: 4px;
 }
 
+.footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn.active-privacy {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sensitive {
+  transition: filter 0.18s ease;
+}
+
+.privacy-on .sensitive {
+  filter: blur(7px);
+  user-select: none;
+}
+
 .status-badge {
   display: inline-flex;
   align-items: center;

@@ -2,6 +2,7 @@ import seedData from '../data/seedData.json';
 
 const STORAGE_KEY = 'financas_pwa_db_v1';
 const THEME_KEY = 'financas_pwa_theme_v1';
+const PRIVACY_KEY = 'financas_pwa_privacy_v1';
 
 export function getSeedDatabase() {
   return JSON.parse(JSON.stringify({
@@ -205,4 +206,12 @@ export function loadTheme() {
 
 export function saveTheme(theme) {
   localStorage.setItem(THEME_KEY, theme);
+}
+
+export function loadPrivacyMode() {
+  return localStorage.getItem(PRIVACY_KEY) === 'true';
+}
+
+export function savePrivacyMode(enabled) {
+  localStorage.setItem(PRIVACY_KEY, enabled ? 'true' : 'false');
 }

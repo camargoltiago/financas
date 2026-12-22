@@ -41,6 +41,7 @@ export function MonthlyBarChart({ data, height = 220 }) {
               textAnchor="end"
               fontSize="10"
               fill="var(--text-muted)"
+              className="sensitive"
             >
               {formatCompactBRL(t.val)}
             </text>
@@ -100,9 +101,9 @@ export function MonthlyBarChart({ data, height = 220 }) {
       {hovered !== null && data[hovered] && (
         <div className="chart-tooltip">
           <strong>{data[hovered].fullLabel || data[hovered].label}</strong>
-          <span>Total: {formatBRL(data[hovered].total)}</span>
-          <span className="dot-row"><i style={{ background: '#10b981' }} />Cartões: {formatBRL(data[hovered].cards)}</span>
-          <span className="dot-row"><i style={{ background: '#3b82f6' }} />Fixos/Outros: {formatBRL(data[hovered].other)}</span>
+          <span className="sensitive">Total: {formatBRL(data[hovered].total)}</span>
+          <span className="dot-row sensitive"><i style={{ background: '#10b981' }} />Cartões: {formatBRL(data[hovered].cards)}</span>
+          <span className="dot-row sensitive"><i style={{ background: '#3b82f6' }} />Fixos/Outros: {formatBRL(data[hovered].other)}</span>
         </div>
       )}
     </div>
@@ -167,7 +168,7 @@ export function CategoryDonutChart({ items }) {
         </svg>
         <div className="donut-center">
           <small>{active ? active.name : 'Total'}</small>
-          <strong>{formatCompactBRL(active ? active.amount : total)}</strong>
+          <strong className="sensitive">{formatCompactBRL(active ? active.amount : total)}</strong>
           {active && <span>{(active.pct * 100).toFixed(1)}%</span>}
         </div>
       </div>
@@ -183,7 +184,7 @@ export function CategoryDonutChart({ items }) {
             <span className="legend-dot" style={{ background: seg.color }} />
             <span className="legend-name">{seg.name}</span>
             <span className="legend-pct">{(seg.pct * 100).toFixed(0)}%</span>
-            <span className="legend-val">{formatBRL(seg.amount)}</span>
+            <span className="legend-val sensitive">{formatBRL(seg.amount)}</span>
           </div>
         ))}
       </div>
@@ -245,7 +246,7 @@ export function PatrimonyLineChart({ points, height = 220 }) {
               stroke="var(--border-subtle)"
               strokeDasharray="3 3"
             />
-            <text x={pad.left - 8} y={t.y + 4} textAnchor="end" fontSize="10" fill="var(--text-muted)">
+            <text x={pad.left - 8} y={t.y + 4} textAnchor="end" fontSize="10" fill="var(--text-muted)" className="sensitive">
               {formatCompactBRL(t.val)}
             </text>
           </g>
@@ -277,9 +278,9 @@ export function PatrimonyLineChart({ points, height = 220 }) {
       {hovered !== null && coords[hovered] && (
         <div className="chart-tooltip">
           <strong>{formatDateBR(coords[hovered].date)}</strong>
-          <span>Patrimônio: {formatBRL(coords[hovered].total)}</span>
+          <span className="sensitive">Patrimônio: {formatBRL(coords[hovered].total)}</span>
           {coords[hovered].diff !== null && (
-            <span style={{ color: coords[hovered].diff >= 0 ? '#34d399' : '#f87171' }}>
+            <span className="sensitive" style={{ color: coords[hovered].diff >= 0 ? '#34d399' : '#f87171' }}>
               Variação: {coords[hovered].diff >= 0 ? '+' : ''}{formatBRL(coords[hovered].diff)}
             </span>
           )}

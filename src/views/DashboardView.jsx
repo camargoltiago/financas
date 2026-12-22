@@ -166,7 +166,7 @@ export default function DashboardView({ db, onNavigate, onQuickAdd }) {
             <span>Total Gasto ({selectedYear === 'all' ? 'Geral' : selectedYear})</span>
             <Wallet size={18} className="kpi-icon blue" />
           </div>
-          <strong className="kpi-value">{formatBRL(totalSpent)}</strong>
+          <strong className="kpi-value sensitive">{formatBRL(totalSpent)}</strong>
           <small className="kpi-sub">{yearExpenses.length} lançamentos no período</small>
         </div>
 
@@ -175,7 +175,7 @@ export default function DashboardView({ db, onNavigate, onQuickAdd }) {
             <span>Média Mensal</span>
             <CreditCard size={18} className="kpi-icon purple" />
           </div>
-          <strong className="kpi-value">{formatBRL(monthlyAverage)}</strong>
+          <strong className="kpi-value sensitive">{formatBRL(monthlyAverage)}</strong>
           <small className="kpi-sub">Base: {activeMonthsCount} {activeMonthsCount === 1 ? 'mês' : 'meses'} com gasto</small>
         </div>
 
@@ -188,8 +188,8 @@ export default function DashboardView({ db, onNavigate, onQuickAdd }) {
               <TrendingDown size={18} className="kpi-icon red" />
             )}
           </div>
-          <strong className="kpi-value">{formatBRL(latestPatrimony?.total || 0)}</strong>
-          <small className={`kpi-sub ${latestPatrimony?.diff >= 0 ? 'pos' : 'neg'}`}>
+          <strong className="kpi-value sensitive">{formatBRL(latestPatrimony?.total || 0)}</strong>
+          <small className={`kpi-sub sensitive ${latestPatrimony?.diff >= 0 ? 'pos' : 'neg'}`}>
             {latestPatrimony?.diff !== null && latestPatrimony?.diff !== undefined
               ? `${latestPatrimony.diff >= 0 ? '+' : ''}${formatBRL(latestPatrimony.diff)} vs registro anterior`
               : 'Sem variação anterior'}
@@ -201,7 +201,7 @@ export default function DashboardView({ db, onNavigate, onQuickAdd }) {
             <span>Dividendos ({selectedYear === 'all' ? 'Total' : selectedYear})</span>
             <Coins size={18} className="kpi-icon amber" />
           </div>
-          <strong className="kpi-value">{formatBRL(yearDividends)}</strong>
+          <strong className="kpi-value sensitive">{formatBRL(yearDividends)}</strong>
           <small className="kpi-sub">
             {latestPatrimony ? `Último saldo: ${formatDateBR(latestPatrimony.date)}` : 'Sem snapshots'}
           </small>

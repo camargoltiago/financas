@@ -137,7 +137,7 @@ export default function InvestmentsView({
             <span>Patrimônio Total</span>
             <TrendingUp size={18} className="kpi-icon green" />
           </div>
-          <strong className="kpi-value">{formatBRL(latestTotal)}</strong>
+          <strong className="kpi-value sensitive">{formatBRL(latestTotal)}</strong>
           <small className="kpi-sub">{latest ? `Atualizado em ${formatDateBR(latest.date)}` : 'Sem dados'}</small>
         </div>
 
@@ -146,7 +146,7 @@ export default function InvestmentsView({
             <span>Última Variação</span>
             {lastDiff >= 0 ? <TrendingUp size={18} className="kpi-icon green" /> : <TrendingDown size={18} className="kpi-icon red" />}
           </div>
-          <strong className={`kpi-value ${lastDiff >= 0 ? 'pos' : 'neg'}`}>
+          <strong className={`kpi-value sensitive ${lastDiff >= 0 ? 'pos' : 'neg'}`}>
             {lastDiff >= 0 ? '+' : ''}{formatBRL(lastDiff)}
           </strong>
           <small className="kpi-sub">Diferença vs registro anterior</small>
@@ -157,7 +157,7 @@ export default function InvestmentsView({
             <span>Crescimento Acumulado</span>
             <TrendingUp size={18} className="kpi-icon blue" />
           </div>
-          <strong className="kpi-value pos">+{formatBRL(totalGrowth)}</strong>
+          <strong className="kpi-value pos sensitive">+{formatBRL(totalGrowth)}</strong>
           <small className="kpi-sub">{first ? `Desde ${formatDateBR(first.date)}` : ''}</small>
         </div>
 
@@ -166,7 +166,7 @@ export default function InvestmentsView({
             <span>Total de Dividendos</span>
             <Coins size={18} className="kpi-icon amber" />
           </div>
-          <strong className="kpi-value">{formatBRL(totalDividends)}</strong>
+          <strong className="kpi-value sensitive">{formatBRL(totalDividends)}</strong>
           <small className="kpi-sub">{db.dividends.length} recebimentos registrados</small>
         </div>
       </div>
@@ -220,12 +220,12 @@ export default function InvestmentsView({
                   <tr key={pt.date}>
                     <td className="mono"><strong>{formatDateBR(pt.date)}</strong></td>
                     {db.brokers.map((b) => (
-                      <td key={b.id} className="num mono">
+                      <td key={b.id} className="num mono sensitive">
                         {formatBRL(snap?.balances?.[b.id] || 0)}
                       </td>
                     ))}
-                    <td className="num mono"><strong>{formatBRL(pt.total)}</strong></td>
-                    <td className={`num mono ${pt.diff === null ? '' : pt.diff >= 0 ? 'pos' : 'neg'}`}>
+                    <td className="num mono sensitive"><strong>{formatBRL(pt.total)}</strong></td>
+                    <td className={`num mono sensitive ${pt.diff === null ? '' : pt.diff >= 0 ? 'pos' : 'neg'}`}>
                       {pt.diff === null ? '—' : `${pt.diff >= 0 ? '+' : ''}${formatBRL(pt.diff)}`}
                     </td>
                     <td className="actions-col">
@@ -274,7 +274,7 @@ export default function InvestmentsView({
                       <td className="mono">{formatDateBR(d.date)}</td>
                       <td><strong>{d.broker}</strong></td>
                       <td>{d.note}</td>
-                      <td className="num mono pos"><strong>+{formatBRL(d.amount)}</strong></td>
+                      <td className="num mono pos sensitive"><strong>+{formatBRL(d.amount)}</strong></td>
                       <td className="actions-col">
                         <button
                           className="icon-btn danger"

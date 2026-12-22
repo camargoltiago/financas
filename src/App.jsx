@@ -11,6 +11,8 @@ import {
   Download,
   Plus,
   Sparkles,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import {
   loadDatabase,
@@ -22,6 +24,8 @@ import {
   clearAllData,
   loadTheme,
   saveTheme,
+  loadPrivacyMode,
+  savePrivacyMode,
 } from './utils/storage';
 import DashboardView from './views/DashboardView';
 import ExpensesView, { ExpenseModal } from './views/ExpensesView';
@@ -43,6 +47,7 @@ export default function App() {
   const [db, setDb] = useState(() => loadDatabase());
   const [tab, setTab] = useState('dashboard');
   const [theme, setTheme] = useState(() => loadTheme());
+  const [privacyMode, setPrivacyMode] = useState(() => loadPrivacyMode());
   const [isOffline, setIsOffline] = useState(() => !navigator.onLine);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
@@ -52,6 +57,10 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     saveTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    savePrivacyMode(privacyMode);
+  }, [privacyMode]);
 
   useEffect(() => {
     const onOnline = () => setIsOffline(false);
@@ -224,7 +233,7 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${privacyMode ? 'privacy-on' : ''}`}>
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-logo">F$</div>
@@ -260,13 +269,23 @@ export default function App() {
           </button>
 
           <div className="footer-row">
-            <button
-              className="icon-btn"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              title={theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
-            >
-              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
+            <div className="footer-icons">
+              <button
+                className={`icon-btn ${privacyMode ? 'active-privacy' : ''}`}
+                onClick={() => setPrivacyMode((p) => !p)}
+                title={privacyMode ? 'Mostrar valores' : 'Ocultar valores (Privacidade)'}
+                aria-label={privacyMode ? 'Mostrar valores' : 'Ocultar valores'}
+              >
+                {privacyMode ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+              <button
+                className="icon-btn"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                title={theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
+              >
+                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+            </div>
             <span className="status-badge">
               {isOffline ? <><WifiOff size={13} /> Offline</> : 'Local & Pronto'}
             </span>
@@ -281,6 +300,13 @@ export default function App() {
             <strong>Finanças</strong>
           </div>
           <div className="mobile-header-actions">
+            <button
+              className={`icon-btn ${privacyMode ? 'active-privacy' : ''}`}
+              onClick={() => setPrivacyMode((p) => !p)}
+              title={privacyMode ? 'Mostrar valores' : 'Ocultar valores'}
+            >
+              {privacyMode ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
             <button
               className="icon-btn"
               onClick={handleExportJSON}

@@ -416,7 +416,7 @@ export default function ExpensesView({ db, onSaveExpense, onDeleteExpense, onBul
         <div className="card">
           <div className="summary-strip">
             <span><strong>{filteredExpenses.length}</strong> lançamentos encontrados</span>
-            <span>Total filtrado: <strong className="text-accent">{formatBRL(filteredTotal)}</strong></span>
+            <span>Total filtrado: <strong className="text-accent sensitive">{formatBRL(filteredTotal)}</strong></span>
           </div>
 
           {filteredExpenses.length === 0 ? (
@@ -459,7 +459,7 @@ export default function ExpensesView({ db, onSaveExpense, onDeleteExpense, onBul
                             {item.type === 'card' ? 'Cartão' : item.type === 'fixed' ? 'Fixo' : 'Variável'}
                           </span>
                         </td>
-                        <td className="num mono"><strong>{formatBRL(item.amount)}</strong></td>
+                        <td className="num mono sensitive"><strong>{formatBRL(item.amount)}</strong></td>
                         <td className="actions-col">
                           <button
                             className="icon-btn"
@@ -488,7 +488,7 @@ export default function ExpensesView({ db, onSaveExpense, onDeleteExpense, onBul
         <div className="card">
           <div className="summary-strip">
             <span>Visão Planilha — <strong>{sheetYear}</strong> (clique em qualquer valor de cartão para editar inline)</span>
-            <span>Total Anual: <strong className="text-accent">{formatBRL(sheetRows.reduce((s, r) => s + r.total, 0))}</strong></span>
+            <span>Total Anual: <strong className="text-accent sensitive">{formatBRL(sheetRows.reduce((s, r) => s + r.total, 0))}</strong></span>
           </div>
           <div className="table-wrap">
             <table className="data-table sheet-table">
@@ -536,16 +536,16 @@ export default function ExpensesView({ db, onSaveExpense, onDeleteExpense, onBul
                               }}
                             />
                           ) : val > 0 ? (
-                            formatBRL(val)
+                            <span className="sensitive">{formatBRL(val)}</span>
                           ) : (
                             <span className="muted-dash">—</span>
                           )}
                         </td>
                       );
                     })}
-                    <td className="num mono">{formatBRL(row.cardsTotal)}</td>
-                    <td className="num mono">{formatBRL(row.otherTotal)}</td>
-                    <td className="num mono"><strong>{formatBRL(row.total)}</strong></td>
+                    <td className="num mono sensitive">{formatBRL(row.cardsTotal)}</td>
+                    <td className="num mono sensitive">{formatBRL(row.otherTotal)}</td>
+                    <td className="num mono sensitive"><strong>{formatBRL(row.total)}</strong></td>
                   </tr>
                 ))}
               </tbody>
