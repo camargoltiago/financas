@@ -383,6 +383,7 @@ export default function App() {
               onClearAll={handleClearAll}
               installPrompt={installPrompt}
               onInstallApp={handleInstallApp}
+              showToast={showToast}
             />
           )}
         </div>

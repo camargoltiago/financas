@@ -22,6 +22,7 @@ export default function BackupView({
   onClearAll,
   installPrompt,
   onInstallApp,
+  showToast,
 }) {
   const [dragOver, setDragOver] = useState(false);
   const [pendingImport, setPendingImport] = useState(null);
@@ -35,25 +36,36 @@ export default function BackupView({
     if (!result.valid) {
       setImportError(result.error);
       setPendingImport(null);
+      showToast?.(result.error);
     } else {
       setPendingImport({ fileName, ...result });
     }
   };
+
+  const readFileAsText = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => resolve(String(ev.target?.result || ''));
+      reader.onerror = () => reject(new Error('Falha ao ler o arquivo.'));
+      reader.readAsText(file, 'utf-8');
+    });
 
   const handleFile = async (inputEl) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
     setImportError('');
     try {
-      const text = await file.text();
+      let text = await readFileAsText(file);
+      if (!text && typeof file.text === 'function') {
+        text = await file.text();
+      }
       handleText(text, file.name);
     } catch {
-      const reader = new FileReader();
-      reader.onload = (ev) => handleText(ev.target?.result, file.name);
-      reader.onerror = () => setImportError('Não foi possível ler o arquivo selecionado.');
-      reader.readAsText(file, 'utf-8');
+      const msg = 'Não foi possível ler o arquivo selecionado.';
+      setImportError(msg);
+      showToast?.(msg);
     } finally {
-      inputEl.value = '';
+      if (inputEl) inputEl.value = '';
     }
   };
 
@@ -218,7 +230,7 @@ export default function BackupView({
           <div className="card-header">
             <div>
               <h3><Smartphone size={18} /> Instalar PWA & Manutenção</h3>
-              <p className="card-sub">Use como aplicativo offline no computador ou celular • Versão v4</p>
+              <p className="card-sub">Use como aplicativo offline no computador ou celular • Versão v5</p>
             </div>
           </div>
 
